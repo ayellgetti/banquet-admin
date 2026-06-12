@@ -1,0 +1,117 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Atelier design system — Cloud White palette, Cormorant + Karla typography.
+   All colors are HSL. Never hardcode colors in components. */
+
+@layer base {
+  :root {
+    --background: 210 25% 99%;
+    --foreground: 222 30% 12%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222 30% 12%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 30% 12%;
+
+    --primary: 217 91% 60%;
+    --primary-foreground: 210 40% 99%;
+    --primary-soft: 217 91% 95%;
+
+    --secondary: 214 24% 93%;
+    --secondary-foreground: 222 30% 18%;
+
+    --muted: 214 24% 95%;
+    --muted-foreground: 215 16% 45%;
+
+    --accent: 215 25% 27%;
+    --accent-foreground: 210 40% 99%;
+
+    --destructive: 0 72% 55%;
+    --destructive-foreground: 210 40% 99%;
+
+    --success: 152 56% 40%;
+    --success-foreground: 0 0% 100%;
+
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 100%;
+
+    --border: 215 20% 88%;
+    --input: 215 20% 90%;
+    --ring: 217 91% 60%;
+
+    --radius: 0.75rem;
+
+    /* Surface elevation */
+    --surface: 210 25% 97%;
+    --surface-elevated: 0 0% 100%;
+
+    /* Gradients */
+    --gradient-hero: linear-gradient(135deg, hsl(217 91% 60% / 0.08), hsl(217 91% 60% / 0));
+    --gradient-soft: linear-gradient(180deg, hsl(210 25% 99%), hsl(214 24% 95%));
+
+    /* Shadows */
+    --shadow-sm: 0 1px 2px hsl(222 30% 12% / 0.04);
+    --shadow-md: 0 4px 16px -4px hsl(222 30% 12% / 0.08);
+    --shadow-lg: 0 24px 48px -16px hsl(222 30% 12% / 0.12);
+    --shadow-ring: 0 0 0 4px hsl(217 91% 60% / 0.15);
+
+    /* Sidebar (legacy shadcn tokens, aligned to palette) */
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 222 30% 18%;
+    --sidebar-primary: 217 91% 60%;
+    --sidebar-primary-foreground: 210 40% 99%;
+    --sidebar-accent: 214 24% 95%;
+    --sidebar-accent-foreground: 222 30% 18%;
+    --sidebar-border: 215 20% 90%;
+    --sidebar-ring: 217 91% 60%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html, body, #root {
+    height: 100%;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Karla', system-ui, sans-serif;
+    font-feature-settings: "ss01", "cv11";
+  }
+
+  h1, h2, h3, h4, h5 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    letter-spacing: -0.01em;
+    font-weight: 500;
+  }
+}
+
+@layer utilities {
+  .font-serif-display {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+  }
+  .text-balance {
+    text-wrap: balance;
+  }
+  .bg-surface {
+    background-color: hsl(var(--surface));
+  }
+  .bg-surface-elevated {
+    background-color: hsl(var(--surface-elevated));
+  }
+  .shadow-elegant {
+    box-shadow: var(--shadow-md);
+  }
+  .shadow-soft {
+    box-shadow: var(--shadow-sm);
+  }
+  .shadow-float {
+    box-shadow: var(--shadow-lg);
+  }
+}
